@@ -7,7 +7,7 @@ It supports **folders, files, trash, recent items, context menus, and file editi
 
 ## **Demo**
 ![File Manager Screenshot](screenshot.png)  
-*(Add a screenshot of your app here)*
+
 
 ---
 
@@ -154,8 +154,6 @@ This project is **open-source**. Feel free to use and modify it.
 ---
 
 ## **zisan77z**
-
-* Your Name
 * GitHub: [zisan77z](https://github.com/zisan77z)
 
 
