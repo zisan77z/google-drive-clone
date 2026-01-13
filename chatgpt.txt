@@ -1,0 +1,397 @@
+/file-manager-ui
+ ├── index.html
+ ├── style.css
+ └── js/
+     ├── main.js
+     ├── state/
+     │    ├── store.js
+     │    └── initialData.js
+     ├── core/
+     │    ├── tree.js
+     │    ├── navigation.js
+     │    └── trash.js
+     ├── ui/
+     │    ├── renderLayout.js
+     │    ├── renderSidebar.js
+     │    ├── renderFiles.js
+     │    ├── breadcrumb.js
+     │    └── contextMenu.js
+     └── utils/
+     |   ├── helpers.js
+     |    └── constants.js
+     |______actions/
+            |_contextAction.js
+
+
+
+---
+
+## 🟣 `main.js` (Entry Point)
+
+👉 App start এখান থেকে
+
+### Responsibility:
+
+* App initialize
+* State load (localStorage / initial)
+* First render call
+* Global event listener attach
+
+📌 Think:
+
+> “Browser খুললেই প্রথম কোন কাজগুলো হবে?”
+
+---
+
+## 🟣 `state/store.js` (Global State)
+
+👉 App-এর **single source of truth**
+
+### Holds:
+
+* fileTree
+* currentFolderId
+* selectedItemId
+* recentFiles
+
+### Rules:
+
+* UI এখানে direct modify করবে না
+* State change হলে render trigger হবে
+
+---
+
+## 🟣 `state/initialData.js`
+
+👉 Default structure (first load)
+
+Example idea:
+
+* Root folder
+* Sample folders/files
+
+📌 Purpose:
+
+* App empty লাগবে না
+* Demo-friendly
+
+---
+
+## 🟣 `core/tree.js` (🔥 MOST IMPORTANT)
+
+👉 **Tree manipulation brain**
+
+### Handles:
+
+* find node by id
+* add child
+* remove node
+* move node
+* update name
+* recursive traversal
+
+📌 Interview magic এখানেই
+
+---
+
+## 🟣 `core/navigation.js`
+
+👉 Folder navigation logic
+
+### Handles:
+
+* open folder
+* go back
+* breadcrumb path generate
+* set current folder
+
+📌 UI না, pure logic
+
+---
+
+## 🟣 `core/trash.js`
+
+👉 Trash behavior
+
+### Handles:
+
+* move to trash
+* restore
+* permanent delete
+* get trashed items
+
+📌 Soft delete concept
+
+---
+
+## 🟣 `ui/renderLayout.js`
+
+👉 Static layout render
+
+### Handles:
+
+* Topbar
+* Sidebar container
+* Content wrapper
+
+📌 Mostly one-time render
+
+---
+
+## 🟣 `ui/renderSidebar.js`
+
+👉 Sidebar content
+
+### Handles:
+
+* Folder tree render
+* Active folder highlight
+* Recursive folder render
+
+📌 Tree → UI
+
+---
+
+## 🟣 `ui/renderFiles.js`
+
+👉 Main file grid
+
+### Handles:
+
+* Current folder children
+* File vs folder card
+* Empty state
+
+📌 State → UI mapping
+
+---
+
+## 🟣 `ui/breadcrumb.js`
+
+👉 Breadcrumb UI
+
+### Handles:
+
+* Path render
+* Click navigation
+
+📌 Uses parent traversal
+
+---
+
+## 🟣 `ui/contextMenu.js`
+
+👉 Right click menu
+
+### Handles:
+
+* Positioning
+* Menu options show/hide
+* Action dispatch (rename, delete)
+
+📌 UI only, logic elsewhere
+
+---
+
+## 🟣 `utils/helpers.js`
+
+👉 Small reusable helpers
+
+Examples:
+
+* generateId
+* formatDate
+* debounce
+
+---
+
+## 🟣 `utils/constants.js`
+
+👉 Fixed values
+
+Examples:
+
+* ROOT_ID
+* MAX_RECENT_FILES
+* ITEM_TYPES
+
+---
+
+# 🧠 Architecture Rule (Golden Rule)
+
+> **UI file কখনো tree modify করবে না**
+> **Core file কখনো DOM touch করবে না**
+
+JS separation এটাই দেখাতে হবে interview-এ।
+
+---
+
+# 🔄 Data Flow (Mental Model)
+
+```
+User Action
+   ↓
+UI Event
+   ↓
+Core Logic (tree/navigation)
+   ↓
+State Update
+   ↓
+UI Re-render
+```
+
+---
+
+## 🤯 কেন এই structure boss-level?
+
+* Scalable
+* Debug easy
+* Feature add easy
+* Interview explainable
+
+---
+
+
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+ঠিক আছে, আমি full **logic-first, workflow-focused roadmap** দিচ্ছি। এখানে **কোনটা আগে, কোনটা পরে**, কিভাবে flow হবে, সব step by step। কোনো কোড দেব না, শুধুই mental model।
+
+---
+
+# 🔹 Step 0: Ready-made things
+
+* HTML / CSS → UI skeleton (sidebar, main content, topbar, breadcrumb)
+* Helpers / utils → debounce, generateId, formatDate, localStorage helpers
+* Constants → ROOT_ID, ITEM_TYPES, MAX_RECENT_FILES
+
+> এগুলো আমরা already finish করেছি
+
+---
+
+# 🔹 Step 1: Initial Data Structure (`initialData.js`)
+
+**Goal:** App প্রথম load এ একটা folder/file structure থাকবে,
+যাতে core logic + UI render test করা যায়।
+
+* Recursive tree structure: folders have children, files don’t
+* Example: root → Projects → Frontend / Backend, root → Notes.txt
+* **Why first:**
+
+  * Store + tree operations সব এই structure উপর depend করবে
+  * UI render functions এই data ধরেই display করবে
+
+---
+
+# 🔹 Step 2: Store (`store.js`)
+
+**Goal:** Central app state
+
+* State: fileTree, currentFolderId, selectedItemId, recentFiles, trash
+* Methods: save(), updateRecentFiles(), moveToTrash(), restoreFromTrash()
+* **Why second:**
+
+  * Core functions (tree.js, navigation.js, trash.js) এই store কে modify করবে
+  * UI শুধু store থেকে data read করবে
+  * Debounced save এখানেই attach করা যাবে
+
+---
+
+# 🔹 Step 3: Core Logic
+
+**a) Tree Operations (`core/tree.js`)**
+
+* Add file / folder
+* Rename
+* Move / drag-drop
+* Delete (soft → trash)
+* Recursive traversal
+* **Why:**
+
+  * Store + initialData ready না হলে tree operations impossible
+  * All features rely on tree logic
+
+**b) Navigation (`core/navigation.js`)**
+
+* Open folder
+* Go back / breadcrumb path
+* Set currentFolderId
+* **Why:**
+
+  * UI needs currentFolderId to display correct children
+  * Depends on tree structure
+
+**c) Trash (`core/trash.js`)**
+
+* Move to trash
+* Restore from trash
+* Permanent delete
+* **Why:**
+
+  * Requires tree + store
+  * UI will later render trash separately
+
+---
+
+# 🔹 Step 4: UI Render Functions (`ui/`)
+
+**Goal:** Map state → DOM
+
+* Render layout (`renderLayout.js`) → static containers
+* Render sidebar (`renderSidebar.js`) → folders tree
+* Render main files (`renderFiles.js`) → current folder contents
+* Breadcrumb (`breadcrumb.js`) → path from root → current folder
+* Context menu (`contextMenu.js`) → rename / delete / move options
+* **Why last:**
+
+  * State + core logic ready → render functions just read store
+  * Prevents errors from missing data
+
+---
+
+# 🔹 Step 5: Event Handling
+
+* Click / double click → open folder / select file
+* Context menu actions → rename, delete, move
+* Input typing → debounce (rename/search)
+* **Why last:**
+
+  * You need all tree logic + store ready to handle events correctly
+  * UI elements must exist to attach listeners
+
+---
+
+# 🔹 Step 6: Persistency
+
+* localStorage save / load → store.save()
+* Debounce applied here to prevent frequent writes
+* **Why:**
+
+  * Core + UI already working → saving state won’t break anything
+
+---
+
+# 🔹 ✅ Summary: Recommended Implementation Order
+
+1. **initialData.js** → starting tree
+2. **store.js** → centralized state + save methods
+3. **core/tree.js** → folder/file operations (add, delete, rename, move)
+4. **core/navigation.js** → folder navigation + breadcrumb path
+5. **core/trash.js** → soft delete / restore
+6. **UI render functions** → layout → sidebar → files → breadcrumb → context menu
+7. **Event listeners** → attach click, double click, context menu
+8. **Debounced save / localStorage persistency**
+
+> Rule of thumb: **Data → State → Logic → UI → Events → Persistency**
+
+---
+
+💡 **Tip:**
+
+* তুমি store + initialData + tree.js ready না করলে UI rendering করবে না।
+* তাই প্রথম focus হওয়া উচিত **initialData → store → core logic**, তারপর UI।
+
+---
+
+যদি চাও, আমি পরের step এ **tree.js workflow diagram** বানিয়ে দেখাতে পারি,
+যাতে তুমি বুঝতে পারো **add / delete / move / rename / trash → state → UI re-render** flow কীভাবে কাজ করে।
+
+চাও আমি সেটা বানাই?

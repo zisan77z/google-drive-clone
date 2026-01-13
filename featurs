@@ -1,0 +1,121 @@
+
+
+---
+
+# **File Manager Features (Complete)**
+
+### **1️⃣ File / Folder Management**
+
+* **Create New Folder** via sidebar button + modal
+* **Create New File** via sidebar button + modal
+* **Rename File / Folder** via context menu + modal
+* **Move to Trash** → soft delete; item moves to the `trash` array and is removed from Drive
+* **Restore from Trash** → restores the item to its parent folder
+* **Delete Permanently** → confirm dialog before removing from Trash
+* **Nested Folder Support** → recursive subfolders
+* **File Content Editing** → editable file editor with auto-save
+
+---
+
+### **2️⃣ Views**
+
+* **Drive View** → hierarchical folder/file view
+* **Recent View** → last opened files/folders (max 10 items)
+* **Trash View** → soft-deleted files/folders
+
+---
+
+### **3️⃣ Navigation**
+
+* **Sidebar Navigation**: My Drive / Recent / Trash
+* **Folder Tree** → recursive nested structure
+* **Go Back Button**
+
+  * Drive → goes to parent folder
+  * Recent / Trash → goes to top-level list
+* **Breadcrumb Navigation** → updates dynamically based on current folder or view
+
+---
+
+### **4️⃣ File Grid / File Cards**
+
+* Each item displayed as a card:
+
+  * Folder: 📁
+  * File: 📝
+* **Click:** selects/highlights the item
+* **Double-Click:** folder opens / file editor opens
+* **Right-Click:** opens context menu
+
+---
+
+### **5️⃣ Context Menu**
+
+* Options: **Open, Rename, Delete, Move**
+* **Move to Trash:** soft-delete selected item
+* **Delete Permanently:** confirm dialog
+* Auto-hide when clicking outside the menu
+
+---
+
+### **6️⃣ Modals**
+
+* For creating new files/folders and renaming existing items
+* Handles creation vs. rename using `isCreatingNew` flag
+* Updates store and re-renders UI after actions
+
+---
+
+### **7️⃣ File Editor**
+
+* Opens when a file is double-clicked
+* Uses `contentEditable` div
+* Auto-saves file content to the corresponding object in `fileTree`
+
+---
+
+### **8️⃣ Trash & Recent**
+
+* **Trash:** move items here, restore, permanently delete, UI updates accordingly
+* **Recent:** keeps last opened items (max 10)
+* UI updates dynamically based on current view (Drive / Recent / Trash)
+
+---
+
+### **9️⃣ Local Storage**
+
+* Stores `fileTree`, `recentFiles`, and `trash`
+* Updates automatically on create, rename, delete, move, or update actions
+
+---
+
+### **🔟 Utilities**
+
+* Unique ID generation for items
+* Date formatting
+* Debounce function for performance
+* Tree helpers: `findById`, `getPath`, `addItem`, `removeItem`, `renameItem`, `moveItem`, `findParentId`
+
+---
+
+### **✅ UI Features**
+
+* Clean layout: sidebar + main content area
+* Breadcrumb navigation updates dynamically
+* Recursive nested folder tree
+* Highlights the currently selected file/folder
+* Context menu opens at mouse position
+
+---
+
+### **⚡ Future Enhancements**
+
+* Drag & Drop
+* Move button functionality (currently placeholder)
+* File previews (images / PDFs)
+* Search, filter, and sort features
+* Multi-select files/folders
+* Undo / Redo actions
+
+---
+

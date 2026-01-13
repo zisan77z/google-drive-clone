@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>File Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="logo">MyDrive</div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search in Drive" />
+    </div>
+
+    <div class="actions">
+      <button id="go-back" data-type="go-back">↩</button>
+      <button id="new-folder-btn" data-type="folder">New Folder</button>
+      <button id="new-file-btn" data-type="file">New File</button>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">A</div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="layout">
+
+  
+    <!-- Main Content -->
+   
+
+  </div>
+
+  <!-- Modal for Create / Rename -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-title">Create Folder/File</h3>
+      <input type="text" id="modal-input" placeholder="Enter name">
+      <div class="modal-actions">
+        <button id="modal-cancel">Cancel</button>
+        <button id="modal-save">Save</button>
+      </div>
+    </div>
+  </div>
+<!-- Context Menu -->
+<div id="context-menu" class="context-menu hidden">
+  <ul>
+    <li data-action="open" id="action-o">Open</li>
+    <li data-action="rename" id="rename">Rename</li>
+    <li data-action="delete" id="action-d">Delete</li>
+    <li data-action="move" id="action-m">Move</li>
+  </ul>
+</div>
+<script type="module" src="./script/main.js"></script>
+</body>
+</html>

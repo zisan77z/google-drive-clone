@@ -1,0 +1,260 @@
+Perfect 👍
+ami **pure theory + workflow** e bujhabo. **এক লাইনও code না**।
+Goal হচ্ছে: মাথার ভিতরে পুরো app-টা clear হয়ে যাক, তারপর code easy হবে।
+
+---
+
+## 🧠 Big Picture (এই project আসলে কী?)
+
+এটা হচ্ছে **Google Drive–like File Manager UI**, কিন্তু
+👉 **সবকিছু frontend-এ**
+👉 **No backend / no database**
+👉 সব data থাকবে **JS memory + localStorage**
+
+তুমি basically একটা **Virtual File System** বানাচ্ছো।
+
+---
+
+## 🗂️ Core Concept: “Virtual File System”
+
+তুমি real file বানাচ্ছো না।
+তুমি বানাচ্ছো একটা **tree structure**।
+
+Example mental model:
+
+```
+Root
+ ├── Folder A
+ │    ├── File 1
+ │    └── Folder B
+ │         └── File 2
+ └── File 3
+```
+
+👉 **সব feature এই tree manipulate করে**
+
+---
+
+## 🧩 Data Structure (সবচেয়ে গুরুত্বপূর্ণ)
+
+তোমার app-এর heart হলো একটা **Tree**
+
+### Each item (file / folder) will have:
+
+* `id` (unique)
+* `name`
+* `type` → `"file"` or `"folder"`
+* `parentId`
+* `children` (only folders)
+* `createdAt`
+* `updatedAt`
+* `isTrashed` (trash system এর জন্য)
+
+👉 Folder = node with children
+👉 File = leaf node
+
+---
+
+## 🧠 App State (Frontend Brain)
+
+একটা **global state** কল্পনা করো:
+
+### 1️⃣ File Tree State
+
+* পুরো folder/file structure
+
+### 2️⃣ Current Location
+
+* এখন তুমি কোন folder এর ভিতরে আছো
+
+### 3️⃣ UI State
+
+* selected item
+* rename mode
+* modal open/close
+
+### 4️⃣ History State
+
+* recently opened files
+
+---
+
+## 🧭 Navigation System (Breadcrumb logic)
+
+Breadcrumb মানে:
+
+```
+Root / Folder A / Folder B
+```
+
+### Theory:
+
+* Current folder থেকে `parentId` ধরে ধরে উপরে উঠবে
+* Root পর্যন্ত path build করবে
+* Reverse করে দেখাবে
+
+👉 এটা **tree traversal problem**
+
+---
+
+## 📁 Feature Breakdown (একটা একটা করে)
+
+---
+
+## 🟢 1. Create Folder / File
+
+### User action:
+
+* “New Folder” button click
+
+### Logic flow:
+
+1. Current folder ID জানা আছে
+2. New item তৈরি হবে
+3. Parent folder এর `children` array তে push
+4. State update
+5. UI re-render
+
+👉 **No DOM hacking**
+👉 DOM = state এর reflection
+
+---
+
+## ✏️ 2. Rename File / Folder
+
+### User action:
+
+* Right click / rename click
+
+### Logic:
+
+1. Item ID পাও
+2. Tree traverse করে item খুঁজো
+3. Name update করো
+4. `updatedAt` change
+5. UI refresh
+
+👉 **Tree recursion here**
+
+---
+
+## 🔀 3. Move File / Folder
+
+### User action:
+
+* Drag & drop (or Move modal)
+
+### Logic:
+
+1. Source item
+2. Target folder
+3. Remove from old parent
+4. Push into new parent
+5. Update parentId
+
+⚠️ Edge cases:
+
+* Folder নিজের ভিতরে move করা যাবে না
+* Trash folder এ move আলাদা
+
+---
+
+## 🧵 4. Recursive Rendering (Boss Level)
+
+### Theory:
+
+UI render মানে:
+
+* Folder → loop children
+* Child যদি folder হয় → আবার render
+* Child যদি file হয় → render file
+
+👉 **Recursive function**
+👉 Interview gold 🔥
+
+---
+
+## 🗑️ 5. Trash System
+
+Trash মানে delete না।
+
+### Delete click করলে:
+
+* `isTrashed = true`
+* UI থেকে hide
+* Trash view তে দেখাবে
+
+### Restore:
+
+* `isTrashed = false`
+
+### Permanent delete:
+
+* Tree থেকে remove completely
+
+👉 Google Drive exactly এইভাবেই কাজ করে
+
+---
+
+## 🕒 6. Recent Files
+
+### Logic:
+
+* File open হলেই
+* Recent list এ add
+* Duplicate হলে update time
+* Max 10 items রাখো
+
+👉 Simple array with timestamps
+
+---
+
+## 💾 Persistence (Refresh দিলে data যাবে না)
+
+### Strategy:
+
+* State change হলেই
+* localStorage এ save
+* Page load হলে
+* localStorage থেকে restore
+
+---
+
+## 🧠 Interview Angle (কেন এটা 🔥)
+
+Interviewer দেখবে তুমি জানো:
+
+* Tree data structure
+* Recursion
+* State driven UI
+* Separation of logic & UI
+* Real world product thinking
+
+👉 এটা todo app না
+👉 এটা **product simulation**
+
+---
+
+## 🧩 Recommended Build Order (IMPORTANT)
+
+1️⃣ Data structure design
+2️⃣ Folder create
+3️⃣ Navigation
+4️⃣ Recursive rendering
+5️⃣ Rename
+6️⃣ Move
+7️⃣ Trash
+8️⃣ Recent
+9️⃣ Polish UI
+
+---
+
+## 🧠 Next Step?
+
+যদি তুমি চাও, পরের মেসেজে আমি:
+
+* ✅ **Tree data structure draw করে বুঝাবো**
+* ✅ **Recursion mental model**
+* ✅ **How to think before writing code**
+
+বললেই হবে 👉 **“next step de”**
